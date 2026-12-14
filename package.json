@@ -1,0 +1,63 @@
+{
+  "name": "seatmap3d-react-native",
+  "version": "0.3.0",
+  "description": "React Native component for the SeatMap3D 3D seat picker (iOS and Android, through react-native-webview).",
+  "license": "MIT",
+  "author": "SeatMap3D",
+  "homepage": "https://github.com/yousefkadah/seatmap3d-react-native#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefkadah/seatmap3d-react-native.git"
+  },
+  "bugs": "https://github.com/yousefkadah/seatmap3d-react-native/issues",
+  "keywords": [
+    "seatmap3d",
+    "react-native",
+    "seat-map",
+    "seating-chart",
+    "tickets",
+    "3d",
+    "webview"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "react-native": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "sync-embed": "node scripts/sync-embed.mjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p example/tsconfig.json --noEmit",
+    "test": "npm run build && node --test --experimental-test-module-mocks test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.72.0",
+    "react-native-webview": ">=13.0.0"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-native": "^0.89.0",
+    "react-native-webview": "^14.0.1",
+    "typescript": "^7.0.2"
+  }
+}
